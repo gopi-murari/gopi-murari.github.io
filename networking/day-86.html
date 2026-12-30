@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus capstone Part 1: resilient Layer 2 design | My Networking Journey</title><style>
+:root{color-scheme:dark;--bg:#08111d;--panel:#101d2b;--line:#263c50;--ink:#eaf1f7;--muted:#a8bacb;--accent:#52e0b5;--blue:#79bcff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:radial-gradient(ellipse at 50% 0,#142c3b 0,transparent 55%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}a{color:var(--accent);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{max-width:1050px;margin:0 auto;padding:0 24px}header{border-bottom:1px solid var(--line);padding:18px 0}header .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.brand{font-size:13px;font-weight:800;letter-spacing:.1em;text-decoration:none;color:var(--ink)}.brand span{color:var(--accent)}.hero{padding:64px 0 38px}.label{font:700 12px/1.5 ui-monospace,monospace;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2.6rem,6vw,4.9rem);line-height:1.06;margin:.4em 0 .24em;letter-spacing:-.05em}h2{font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.15;letter-spacing:-.03em}h3{font-size:1.15rem;line-height:1.35}p{max-width:80ch}.lead{color:var(--muted);font-size:1.12rem}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 13px;color:var(--muted);font-size:13px}.button{display:inline-block;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#06261e;padding:10px 17px;font-weight:750;text-decoration:none}.secondary{color:var(--accent);background:transparent}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.section{padding:22px 0 38px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.panel,.module,.lesson-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}.module h3,.lesson-card h3{margin:7px 0}.module p,.lesson-card p{color:var(--muted);font-size:.95rem;margin:0}.module .label{color:var(--blue)}#lesson-list{list-style:none;padding:0;display:grid;gap:12px}.lesson-card a{display:inline-block;font-weight:700;margin-top:10px}.lesson{border:1px solid var(--line);background:rgba(16,29,43,.8);border-radius:16px;padding:clamp(18px,4vw,40px);margin:22px 0 48px}.lesson h2{margin:12px 0}.lesson h3{margin-top:30px}.lesson li{margin:8px 0}.lesson p{color:var(--ink)}.callout{padding:15px 18px;border-left:3px solid var(--accent);background:#102b2a;border-radius:6px;margin:20px 0}.flow{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.flow span{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px 14px;font-weight:700}.flow b{color:var(--accent);align-self:center}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:540px}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#172b3c;color:var(--blue)}tr:last-child td{border:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:var(--bg);border:1px solid var(--line);padding:15px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent)}details{border:1px solid var(--line);border-radius:8px;background:#0d1926;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--accent)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}@media(max-width:550px){.wrap{padding:0 16px}.hero{padding:42px 0 20px}.lesson{padding:17px}.flow{gap:6px}.flow span{padding:8px;font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lesson h2{scroll-margin-top:24px}.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.lesson-nav a{border:1px solid var(--line);padding:6px 10px;border-radius:8px;text-decoration:none}.lesson-nav a:hover{border-color:var(--accent)}.lesson code{overflow-wrap:anywhere}.section p{overflow-wrap:anywhere}pre{line-height:1.55}.lesson .label{margin-bottom:10px}</style></head><body><header><div class="wrap"><a class="brand" href="../#networking">GOPICHAND <span>MURARI</span></a><a href="./#lessons">← All networking lessons</a></div></header><main class="wrap"><section class="hero"><div class="label">CCNA LEARNING PATH · DAY 86</div><h1>Campus capstone Part 1: resilient Layer 2 design</h1><p class="lead">Create VLANs, LACP trunks, edge ports and primary/secondary root</p><div class="meta"><span class="pill">25–45 min</span><span class="pill">Practical lab</span><span class="pill">Knowledge check</span></div></section><article class="lesson" id="day-86"><p class="callout">Work in an isolated practice lab. Use a fresh topology unless instructed otherwise. Packet Tracer device ports and features vary by model/version; substitute equivalent interfaces. Expected observations are illustrative, not recorded from a simulator run.</p><section><h3>Goals</h3><p>Integrate switching requirements, addressing plan, redundancy and security baselines; build reproducible topology first.</p></section><section><h3>Concepts</h3><p>A complete campus design starts with a small set of requirements: two user VLANs with private addressing, dedicated service VLAN, consistent campus trunks, deliberate STP root, link redundancy across access/distribution, protected endpoint ports. Plan physical links independently from logical segmentation; LACP bundles two links into Po1, STP sees one logical trunk. Two access switches D1 (multilayer capable) and A1 (access) have VLAN10 staff, VLAN20 guest, VLAN30 services; each VLAN gets separate /24 for next lesson&#x27;s gateway. Today no inter-VLAN routing yet: same VLAN cross-switch works, others should not communicate because no gateway. Intentional baseline is important before adding routing/firewall; do not interpret absent routing as fault.</p><p>Root placement ideally near forwarding/gateway distribution. D1 primary root lower priority 4096, A1 secondary 8192. PortFast/BPDU Guard on actual end devices; not on infrastructure uplinks. Native VLAN99 explicitly consistent, allow 10,20,30,99 (if design chooses native included) and no user assigned VLAN99. A trunk&#x27;s native tag handling must match, and VLAN99 is unused for normal endpoints. LACP active on both, consistent physical mode. Redundancy limited to physical members, not two independent switch chassis; failure D1 affects all routing in this lab intentionally; explain limits. Add security controls such as DHCP snooping/DAI later only once service baseline correct (static hosts require deliberate policy).</p><p>Packet example Staff PC A on A1 sends ARP for Staff PC B on D1; A1 tags VLAN10 across channel, D1 learns MAC and forwards untagged to B. Guest PC sends same broadcast but VLAN20 path separate. Server VLAN30 receives only its VLAN traffic. If member down, Po1 stays available through other; if both fail, campus split. Document exact port roles and test matrix. Use supported multilayer D1 model (e.g. 3560/3650 or equivalent) with at least one extra routed uplink for Day87.</p></section><section><h3>Lab topology</h3><p>D1 Fa0/23↔A1 Fa0/23 and D1 Fa0/24↔A1 Fa0/24 using LACP Po1. D1 Fa0/1 Staff-B 10.86.10.12/24, D1 Fa0/2 server 10.86.30.20/24. A1 Fa0/1 Staff-A 10.86.10.11/24, A1 Fa0/2 Guest 10.86.20.11/24. Gateway initially blank; Day87 set .1 of each.</p></section><section><h3>Configuration</h3><h4>Both D1 and A1 (hostname set individually)</h4><pre><code>enable
+configure terminal
+vlan 10
+ name STAFF
+exit
+vlan 20
+ name GUEST
+exit
+vlan 30
+ name SERVICES
+exit
+vlan 99
+ name NATIVE-UNUSED
+exit
+spanning-tree mode rapid-pvst
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface range fa0/23 - 24
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,99
+ channel-group 1 mode active
+ no shutdown
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,99
+end</code></pre><h4>D1</h4><pre><code>configure terminal
+hostname D1
+spanning-tree vlan 10,20,30,99 priority 4096
+interface fa0/2
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+end</code></pre><h4>A1</h4><pre><code>configure terminal
+hostname A1
+spanning-tree vlan 10,20,30,99 priority 8192
+interface fa0/2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+end</code></pre></section><section><h3>Lab steps</h3><p>Build switches, configure VLAN/access roles, configure both ends trunk/channel, attach PCs. Verify root D1 and bundle before client tests. Staff-A↔Staff-B succeeds; Guest→Staff and Staff→server fail (no gateways yet). Shutdown D1 Fa0/23 only, verify staff ping via remaining link; restore. Save verified lab baseline and retain for Day87.</p></section><section><h3>Verification</h3><p>show vlan brief; show interfaces trunk; show etherchannel summary; show spanning-tree vlan 10; show mac address-table dynamic. Expected Po1 Layer2 in-use members P, native99, allowed 10,20,30,99; D1 root; same-VLAN pings success. Actual CLI flags platform-specific.</p></section><section><h3>Break and repair</h3><p>On A1 Fa0/2 accidentally assign VLAN10, Guest still 10.86.20.11/24 so correct future guest subnet won&#x27;t work through VLAN20. show vlan brief catches misassignment; restore VLAN20. Record all test outcomes and don&#x27;t enable routing until baseline good.</p></section><section><h3>Checkpoint</h3><details><summary>Why VLAN99 unused native?</summary><p>Consistency and obvious separation from regular endpoints in this design.</p></details><details><summary>Does LACP remove device single point of failure?</summary><p>No, only parallel links here.</p></details><details><summary>Why no cross-VLAN connectivity yet?</summary><p>No Layer3 gateways/routing enabled at this stage.</p></details></section><section><h3>Takeaway</h3><p>Establish a known-good switched foundation before adding routing. Next: routed uplink and OSPF.</p></section><nav class="actions"><a class="button secondary" href="day-85.html">← Previous lesson</a><a class="button" href="day-87.html">Next lesson →</a></nav></article></main><footer><div class="wrap"><a href="./#lessons">Networking journey</a> · <a href="https://learningnetwork.cisco.com/s/ccna-v2-exam-topics">Cisco official exam topics</a> · Independent learning guide; not affiliated with Cisco.</div></footer></body></html>
