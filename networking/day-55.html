@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single-area OSPFv2 point-to-point | My Networking Journey</title><style>
+:root{color-scheme:dark;--bg:#08111d;--panel:#101d2b;--line:#263c50;--ink:#eaf1f7;--muted:#a8bacb;--accent:#52e0b5;--blue:#79bcff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:radial-gradient(ellipse at 50% 0,#142c3b 0,transparent 55%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}a{color:var(--accent);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.wrap{max-width:1050px;margin:0 auto;padding:0 24px}header{border-bottom:1px solid var(--line);padding:18px 0}header .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.brand{font-size:13px;font-weight:800;letter-spacing:.1em;text-decoration:none;color:var(--ink)}.brand span{color:var(--accent)}.hero{padding:64px 0 38px}.label{font:700 12px/1.5 ui-monospace,monospace;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2.6rem,6vw,4.9rem);line-height:1.06;margin:.4em 0 .24em;letter-spacing:-.05em}h2{font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.15;letter-spacing:-.03em}h3{font-size:1.15rem;line-height:1.35}p{max-width:80ch}.lead{color:var(--muted);font-size:1.12rem}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 13px;color:var(--muted);font-size:13px}.button{display:inline-block;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#06261e;padding:10px 17px;font-weight:750;text-decoration:none}.secondary{color:var(--accent);background:transparent}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.section{padding:22px 0 38px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.panel,.module,.lesson-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}.module h3,.lesson-card h3{margin:7px 0}.module p,.lesson-card p{color:var(--muted);font-size:.95rem;margin:0}.module .label{color:var(--blue)}#lesson-list{list-style:none;padding:0;display:grid;gap:12px}.lesson-card a{display:inline-block;font-weight:700;margin-top:10px}.lesson{border:1px solid var(--line);background:rgba(16,29,43,.8);border-radius:16px;padding:clamp(18px,4vw,40px);margin:22px 0 48px}.lesson h2{margin:12px 0}.lesson h3{margin-top:30px}.lesson li{margin:8px 0}.lesson p{color:var(--ink)}.callout{padding:15px 18px;border-left:3px solid var(--accent);background:#102b2a;border-radius:6px;margin:20px 0}.flow{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.flow span{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px 14px;font-weight:700}.flow b{color:var(--accent);align-self:center}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:540px}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#172b3c;color:var(--blue)}tr:last-child td{border:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:var(--bg);border:1px solid var(--line);padding:15px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent)}details{border:1px solid var(--line);border-radius:8px;background:#0d1926;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--accent)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}@media(max-width:550px){.wrap{padding:0 16px}.hero{padding:42px 0 20px}.lesson{padding:17px}.flow{gap:6px}.flow span{padding:8px;font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lesson h2{scroll-margin-top:24px}.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.lesson-nav a{border:1px solid var(--line);padding:6px 10px;border-radius:8px;text-decoration:none}.lesson-nav a:hover{border-color:var(--accent)}.lesson code{overflow-wrap:anywhere}.section p{overflow-wrap:anywhere}pre{line-height:1.55}.lesson .label{margin-bottom:10px}</style></head><body><header><div class="wrap"><a class="brand" href="../#networking">GOPICHAND <span>MURARI</span></a><a href="./#lessons">← All networking lessons</a></div></header><main class="wrap"><section class="hero"><div class="label">CCNA LEARNING PATH · DAY 55</div><h1>Single-area OSPFv2 point-to-point</h1><p class="lead">Form adjacencies and advertise LANs</p><div class="meta"><span class="pill">25–45 min</span><span class="pill">Practical lab</span><span class="pill">Knowledge check</span></div></section><article class="lesson" id="day-55"><p class="callout">Work in an isolated practice lab. Use a fresh topology unless instructed otherwise. Packet Tracer device ports and features vary by model/version; substitute equivalent interfaces. Expected observations are illustrative, not recorded from a simulator run.</p><section><h3>Goals</h3><p>Configure three routers with unique IDs, area 0, passive LAN interfaces and explicit point-to-point network type.</p></section><section><h3>Concepts</h3><p>In a point-to-point OSPF network, two neighbors can form full adjacency without DR/BDR election. Ethernet can be explicitly set to point-to-point where supported on both endpoints. Passive-interface advertises a participating network but suppresses OSPF Hello exchanges there. It is suitable for user LANs without OSPF peers, not transit links.</p></section><section><h3>Understand the concept before the lab</h3><p>OSPF adjacency is more than IP connectivity. Hello packets advertise router IDs and properties on participating interfaces; routers see each other, progress through discovery and database synchronization stages (Down, Init, 2-Way, ExStart, Exchange, Loading, Full as applicable). Full means synchronized adjacency. On a point-to-point network there are exactly two logical OSPF endpoints, so they form full adjacency without designated router election. On Ethernet default network type broadcast is different; explicitly configure point-to-point at both ends where supported. Router IDs are unique 32-bit values typically set manually for reproducibility; process ID may differ between routers while area must match.</p><p>With three routers in chain, R1 only knows connected R1-R2 transit and own loopback until OSPF; R2 shares its neighbor topology and R3 advertisements across area. R1 receives LSAs and computes route to R3 Loopback0 via R2. R2 has neighbor on each transit link; R1/R3 never need direct physical adjacency. A network can be advertised by matching interface with router ospf network IP WILDCARD area 0 (wildcard 0.0.0.0 matches exact interface IP), or directly ip ospf 1 area 0 at interface. Network statements select interfaces, not arbitrary unreachable destination networks. loopback usually advertised /32 by OSPF default; use explicit /32 here.</p><p>Use passive-interface for user LAN or loopback to prevent unnecessary OSPF Hellos while still advertising network that participates. Setting transit passive breaks neighbor discovery. Show ip ospf interface reveals area/network type/cost; neighbor table reveals IDs/state; routes O establish prefix installed; source-specific loopback ping tests full path. Give routers time to form adjacency. If only interface up but no OSPF neighbor, check IP, area and OSPF participation rather than adding random static routes. In this lab explicit per-device configs and unique IDs make those observations clear.</p></section><section><h3>Lab topology</h3><p>R1 G0/0 10.55.12.1/30 to R2 G0/0 .2. R2 G0/1 10.55.23.1/30 to R3 G0/0 .2. Loopbacks 10.55.1.1/32, 10.55.2.2/32, 10.55.3.3/32. IDs 1.1.1.1, 2.2.2.2, 3.3.3.3.</p></section><section><h3>Configuration</h3><h4>R1</h4><pre><code>enable
+configure terminal
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface loopback0
+exit
+interface g0/0
+ ip address 10.55.12.1 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ no shutdown
+exit
+interface loopback0
+ ip address 10.55.1.1 255.255.255.255
+ ip ospf 1 area 0
+end</code></pre><h4>R2</h4><pre><code>enable
+configure terminal
+router ospf 1
+ router-id 2.2.2.2
+ passive-interface loopback0
+exit
+interface g0/0
+ ip address 10.55.12.2 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ no shutdown
+exit
+interface g0/1
+ ip address 10.55.23.1 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ no shutdown
+exit
+interface loopback0
+ ip address 10.55.2.2 255.255.255.255
+ ip ospf 1 area 0
+end</code></pre><h4>R3</h4><pre><code>enable
+configure terminal
+router ospf 1
+ router-id 3.3.3.3
+ passive-interface loopback0
+exit
+interface g0/0
+ ip address 10.55.23.2 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ no shutdown
+exit
+interface loopback0
+ ip address 10.55.3.3 255.255.255.255
+ ip ospf 1 area 0
+end</code></pre></section><section><h3>Lab steps</h3><p>Wait for neighbors and route learning. If ip ospf interface syntax unsupported, configure router ospf 1, network matching each interface with correct wildcard and area 0 (host wildcard 0.0.0.0 uses exact local IP). If network point-to-point is unsupported, use supported serial links or CML; Ethernet default broadcast is different and covered next.</p></section><section><h3>Verification</h3><p>show ip ospf neighbor should show R2 with two full peers, R1/R3 one, commonly FULL/- for point-to-point. show ip route ospf shows O /32 routes to remote loopback addresses [110/cost]. Ping R3 loopback sourced from R1 loopback. show ip ospf interface g0/0 confirms network type and area.</p></section><section><h3>Break and repair</h3><p>On R2 set passive-interface g0/1 under router ospf 1; watch adjacency expire and remote routes withdraw. Restore no passive-interface g0/1; verify full neighbor and ping.</p></section><section><h3>Checkpoint</h3><details><summary>Does point-to-point elect DR?</summary><p>No.</p></details><details><summary>Can passive-interface still advertise its network?</summary><p>Yes, if that interface participates in OSPF.</p></details><details><summary>What identifies the neighbor?</summary><p>Unique OSPF router ID.</p></details></section><section><h3>Takeaway</h3><p>Form adjacency on transit links, not user networks. Next: multiaccess DR/BDR election.</p></section><nav class="actions"><a class="button secondary" href="day-54.html">← Previous lesson</a><a class="button" href="day-56.html">Next lesson →</a></nav></article></main><footer><div class="wrap"><a href="./#lessons">Networking journey</a> · <a href="https://learningnetwork.cisco.com/s/ccna-v2-exam-topics">Cisco official exam topics</a> · Independent learning guide; not affiliated with Cisco.</div></footer></body></html>
